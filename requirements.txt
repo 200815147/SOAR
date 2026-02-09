@@ -1,0 +1,13 @@
+cprint
+gymnasium
+matplotlib
+networkx
+numpy
+ortools
+pandas
+rich
+tqdm
+tyro
+wandb
+tensorboard
+bitarray
