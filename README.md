@@ -61,8 +61,8 @@ pick_order_id,pick_order_detail_id,num,generate_time,sku_id
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/yourusername/soar.git
-   cd soar
+   git clone https://github.com/200815147/SOAR.git
+   cd SOAR
    ```
 
 2. Install the required dependencies:
