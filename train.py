@@ -447,6 +447,7 @@ if __name__ == "__main__":
             # TRY NOT TO MODIFY: execute the game and log data.
             next_obs, reward, terminations, truncations, infos = train_envs.step(action.cpu().numpy())
             next_done = np.logical_or(terminations, truncations)
+            next_timestamp = torch.tensor(infos['timestamp']).to(device).view(-1)
             rewards[step] = torch.tensor(reward).to(device).view(-1)
             next_obs, next_done = dict_to_batch_tensor(next_obs, torch.float32, device), torch.Tensor(next_done).to(
                 device
@@ -470,11 +471,14 @@ if __name__ == "__main__":
                 if t == args.num_steps - 1:
                     nextnonterminal = 1.0 - next_done
                     nextvalues = next_value
-                    dt = torch.ones_like(nextvalues)
+                    dt = next_timestamp - timestamps[t]
                 else:
                     nextnonterminal = 1.0 - dones[t + 1]
                     nextvalues = values[t + 1]
                     dt = timestamps[t + 1] - timestamps[t]
+                # the timestamp resets to 0 across an episode boundary, which is already
+                # masked by nextnonterminal; clamping avoids producing inf before the mask
+                dt = dt.clamp_min(0)
                 # ED-MDP GAE
                 delta = rewards[t] + torch.pow(args.gamma, dt) * nextvalues * nextnonterminal - values[t]
                 advantages[t] = lastgaelam = delta + torch.pow(args.gamma * args.gae_lambda, dt) * nextnonterminal * lastgaelam

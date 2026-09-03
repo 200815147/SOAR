@@ -933,7 +933,7 @@ class DOARSEnv(gym.Env):
         if shelf_id != self.n_shelves:
             shelf = self.shelves[shelf_id]
             for i in range(self.n_workstations):
-                dis = np.abs(workstations_obs["coord"][i][0] - robot_x) + np.abs(workstations_obs["coord"][i][1] - robot_y)
+                dis = workstations_obs["distance"][i]
                 num_process_sku = 0
                 for request_id in shelf['requests'][i]:
                     sku_type, sku_num, order_id, _, _ = self.requests[request_id]
