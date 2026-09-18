@@ -116,14 +116,21 @@ python train.py --only-eval --checkpoint-path checkpoints/real-small.pt
 If you find SOAR useful in your research, please cite:
 
 ```bibtex
-@inproceedings{tang2026soar,
-  author    = {Yibang Tang and Yifan Yang and Jingyuan Wang and Junhua Chen and Zhen Zhao},
-  title     = {SOAR: Real-Time Joint Optimization of Order Allocation and Robot Scheduling in Robotic Mobile Fulfillment Systems},
-  booktitle = {Proceedings of the 32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD '26)},
-  pages     = {8065--8076},
-  year      = {2026},
-  doi       = {10.1145/3770855.3818484},
-  url       = {https://doi.org/10.1145/3770855.3818484}
+@inproceedings{10.1145/3770855.3818484,
+author = {Tang, Yibang and Yang, Yifan and Wang, Jingyuan and Chen, Junhua and Zhao, Zhen},
+title = {SOAR: Real-Time Joint Optimization of Order Allocation and Robot Scheduling in Robotic Mobile Fulfillment Systems},
+year = {2026},
+isbn = {9798400722592},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3770855.3818484},
+doi = {10.1145/3770855.3818484},
+booktitle = {Proceedings of the 32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.2},
+pages = {8065–8076},
+numpages = {12},
+keywords = {robotic mobile fulfillment systems, deep reinforcement learning, joint optimization, order allocation, robot scheduling},
+location = {Republic of Korea},
+series = {KDD '26}
 }
 ```
 
@@ -140,4 +147,3 @@ soar/
 ├── requirements.txt    # Python dependencies
 └── utils.py            # Utility functions
 ```
-
