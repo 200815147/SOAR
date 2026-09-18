@@ -27,6 +27,7 @@ dataset/static
 dataset/dynamic
 output/
 runs/
+checkpoints/
 *.par
 *.amtsp
 *.tour

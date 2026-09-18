@@ -1,6 +1,8 @@
-# SOAR: Real-Time Joint Optimization of Storage Allocation and Robot Scheduling in Robotic Mobile Fulfillment Systems
+# SOAR: Real-Time Joint Optimization of Order Allocation and Robot Scheduling in Robotic Mobile Fulfillment Systems
 
-This repository contains the official implementation of the paper **"SOAR: Real-Time Joint Optimization of Storage Allocation and Robot Scheduling in Robotic Mobile Fulfillment Systems"**.
+This repository contains the official implementation of the paper **"SOAR: Real-Time Joint Optimization of Order Allocation and Robot Scheduling in Robotic Mobile Fulfillment Systems"**, accepted as an **Oral** paper at the [KDD 2026 Applied Data Science (ADS) Track](https://kdd2026.kdd.org/).
+
+**Paper:** [ACM Digital Library](https://doi.org/10.1145/3770855.3818484) | [Google Scholar](https://scholar.google.com/citations?view_op=view_citation&hl=zh-CN&user=ttn-35AAAAAJ&citation_for_view=ttn-35AAAAAJ:zYLM7Y9cAGgC)
 
 ## 📖 Introduction
 
@@ -94,6 +96,37 @@ To evaluate a trained model, use the `--only-eval` flag:
 python train.py --only-eval --checkpoint-path output/checkpoints/your_model.pt
 ```
 
+### Pre-trained Checkpoints
+
+Pre-trained SOAR checkpoints are available in the [checkpoint repository](https://gitee.com/tang-yibang/checkpoints). Download the checkpoint matching the target setting, then pass its local path through `--checkpoint-path`.
+
+| Setting | Checkpoints |
+| --- | --- |
+| Synthetic layouts | `syn-small.pt`, `syn-mid.pt`, `syn-large.pt` |
+| Real-world layouts | `real-small.pt`, `real-mid.pt`, `real-large.pt` |
+
+For example:
+
+```bash
+python train.py --only-eval --checkpoint-path checkpoints/real-small.pt
+```
+
+## 📚 Citation
+
+If you find SOAR useful in your research, please cite:
+
+```bibtex
+@inproceedings{tang2026soar,
+  author    = {Yibang Tang and Yifan Yang and Jingyuan Wang and Junhua Chen and Zhen Zhao},
+  title     = {SOAR: Real-Time Joint Optimization of Order Allocation and Robot Scheduling in Robotic Mobile Fulfillment Systems},
+  booktitle = {Proceedings of the 32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD '26)},
+  pages     = {8065--8076},
+  year      = {2026},
+  doi       = {10.1145/3770855.3818484},
+  url       = {https://doi.org/10.1145/3770855.3818484}
+}
+```
+
 ## 📂 Project Structure
 
 ```
@@ -107,5 +140,4 @@ soar/
 ├── requirements.txt    # Python dependencies
 └── utils.py            # Utility functions
 ```
-
 
