@@ -98,7 +98,7 @@ python train.py --only-eval --checkpoint-path output/checkpoints/your_model.pt
 
 ### Pre-trained Checkpoints
 
-Pre-trained SOAR checkpoints are available in the [checkpoint repository](https://gitee.com/tang-yibang/checkpoints). Download the checkpoint matching the target setting, then pass its local path through `--checkpoint-path`.
+Pre-trained SOAR checkpoints are included in this repository under `checkpoints/`. Clone the repository with [Git LFS](https://git-lfs.com/) installed to download the checkpoint files, then pass the matching path through `--checkpoint-path`.
 
 | Setting | Checkpoints |
 | --- | --- |

@@ -27,7 +27,7 @@ dataset/static
 dataset/dynamic
 output/
 runs/
-checkpoints/
+# Checkpoints are tracked with Git LFS (see .gitattributes).
 *.par
 *.amtsp
 *.tour
